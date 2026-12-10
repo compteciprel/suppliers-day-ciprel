@@ -4,8 +4,7 @@ import React, { useRef } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 
 export default function AfficheSatisfactionSuppliersDay() {
-  // Remplace ci-dessous par le lien exact de ton questionnaire de satisfaction :
-  const targetUrl = 'COLLE_ICI_LE_LIEN_DU_QUESTIONNAIRE_FORMS';
+  const targetUrl = 'https://forms.cloud.microsoft/r/vNpqzhtBFR';
   const qrWrapperRef = useRef<HTMLDivElement>(null);
 
   const downloadQrPng = () => {
@@ -111,9 +110,14 @@ export default function AfficheSatisfactionSuppliersDay() {
               />
             </div>
 
-            <p className="mt-5 text-xs font-bold text-slate-600 text-center">
-              Merci d'avoir participé au Suppliers Day CIPREL !
-            </p>
+            <div className="mt-5 text-center space-y-1.5 w-full">
+              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                Lien direct du questionnaire :
+              </p>
+              <p className="font-mono text-xs font-extrabold text-slate-900 bg-slate-100 px-3 py-2 rounded-xl border border-slate-300">
+                forms.cloud.microsoft/r/vNpqzhtBFR
+              </p>
+            </div>
           </div>
 
           {/* 3 étapes visuelles */}
