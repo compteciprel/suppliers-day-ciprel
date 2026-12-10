@@ -304,12 +304,13 @@ export default function SuppliersDayRegistration() {
 
             <div>
               <label className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
-                Email
+                Email <span className="text-orange-600">*</span>
               </label>
               <div className="relative">
                 <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-base">✉️</span>
                 <input
                   type="email"
+                  required
                   placeholder="nom@societe.ci"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
