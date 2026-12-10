@@ -1,0 +1,165 @@
+'use client';
+
+import React, { useRef } from 'react';
+import { QRCodeSVG } from 'qrcode.react';
+
+export default function AfficheSuppliersDay() {
+  const targetUrl = 'https://suppliers-day-ciprel.vercel.app/';
+  const qrWrapperRef = useRef<HTMLDivElement>(null);
+
+  // Télécharger uniquement le QR Code en PNG haute résolution (1000x1000 px)
+  const downloadQrPng = () => {
+    const svg = qrWrapperRef.current?.querySelector('svg');
+    if (!svg) return;
+    const svgData = new XMLSerializer().serializeToString(svg);
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const img = new Image();
+    const size = 1000;
+    canvas.width = size;
+    canvas.height = size;
+
+    img.onload = () => {
+      if (!ctx) return;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, size, size);
+      ctx.drawImage(img, 60, 60, size - 120, size - 120);
+      const a = document.createElement('a');
+      a.download = 'QR_Code_Suppliers_Day_CIPREL.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    };
+    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+  };
+
+  return (
+    <div className="notranslate min-h-screen bg-slate-200 py-8 px-4 flex flex-col items-center print:bg-white print:p-0">
+      {/* Barre d'outils (masquée à l'impression) */}
+      <div className="mb-6 flex flex-wrap items-center justify-center gap-3 print:hidden">
+        <button
+          onClick={() => window.print()}
+          className="px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl shadow-lg text-sm uppercase tracking-wider transition cursor-pointer"
+        >
+          🖨️ Imprimer l'affiche A4 / Enregistrer en PDF
+        </button>
+        <button
+          onClick={downloadQrPng}
+          className="px-5 py-3 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl shadow-lg text-sm uppercase tracking-wider transition cursor-pointer"
+        >
+          ⬇️ Télécharger le QR Code seul (PNG HD)
+        </button>
+      </div>
+
+      {/* Visuel Affiche A4 Portrait (210mm x 297mm) */}
+      <div
+        className="w-[210mm] h-[297mm] bg-slate-900 bg-cover bg-center text-white shadow-2xl print:shadow-none flex flex-col justify-between overflow-hidden relative"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.86)), url('/bg-ciprel.jpg')",
+        }}
+      >
+        {/* Liseré supérieur aux couleurs CIPREL */}
+        <div className="h-3 w-full bg-gradient-to-r from-emerald-600 via-orange-500 to-emerald-600" />
+
+        {/* En-tête : Logos CIPREL + Plus de 30 ans d'expérience */}
+        <div className="pt-8 px-10 text-center">
+          <div className="flex justify-center mb-5">
+            <img
+              src="/logo-ciprel.png"
+              alt="CIPREL Plus de 30 ans d'expérience"
+              className="h-32 object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.75)]"
+            />
+          </div>
+
+          <div className="inline-block px-6 py-1.5 rounded-full bg-orange-950/90 border-2 border-orange-500 text-orange-400 text-sm font-extrabold uppercase tracking-widest mb-4 shadow">
+            CIPREL • Plus de 30 ans d'expérience
+          </div>
+
+          <h1 className="text-6xl font-black tracking-tight text-white uppercase drop-shadow-lg">
+            SUPPLIERS DAY
+          </h1>
+
+          <p className="text-2xl font-bold text-orange-400 mt-2 drop-shadow">
+            11 Décembre 2026 • Salle Polyvalente
+          </p>
+
+          <p className="text-base font-medium text-slate-200 mt-1">
+            Bienvenue à nos partenaires et fournisseurs
+          </p>
+        </div>
+
+        {/* Carte centrale blanche avec le QR Code officiel */}
+        <div className="my-auto px-12 flex flex-col items-center">
+          <div className="bg-white text-slate-900 rounded-[2rem] p-8 shadow-2xl border-t-[10px] border-orange-500 flex flex-col items-center max-w-md w-full">
+            <span className="px-4 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-widest mb-2">
+              Enregistrement obligatoire
+            </span>
+
+            <h2 className="text-2xl font-black text-slate-900 text-center leading-tight mb-5">
+              Scannez ce QR Code pour vous enregistrer
+            </h2>
+
+            <div
+              ref={qrWrapperRef}
+              className="p-4 bg-white rounded-2xl border-4 border-orange-500 shadow-md"
+            >
+              <QRCodeSVG
+                value={targetUrl}
+                size={240}
+                level="H"
+                includeMargin={false}
+              />
+            </div>
+
+            <div className="mt-5 text-center space-y-1.5 w-full">
+              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                Lien direct d'accès :
+              </p>
+              <p className="font-mono text-sm font-extrabold text-slate-900 bg-slate-100 px-4 py-2 rounded-xl border border-slate-300">
+                suppliers-day-ciprel.vercel.app
+              </p>
+            </div>
+          </div>
+
+          {/* 3 étapes visuelles */}
+          <div className="grid grid-cols-3 gap-4 max-w-2xl w-full mt-7 text-center">
+            <div className="bg-slate-900/75 backdrop-blur-sm border border-white/20 rounded-2xl p-4">
+              <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-orange-500 text-white font-black flex items-center justify-center shadow">
+                1
+              </div>
+              <p className="text-xs font-extrabold uppercase text-orange-400">Scannez</p>
+              <p className="text-[11px] text-slate-200 mt-1">
+                Ouvrez l'appareil photo de votre téléphone
+              </p>
+            </div>
+            <div className="bg-slate-900/75 backdrop-blur-sm border border-white/20 rounded-2xl p-4">
+              <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-orange-500 text-white font-black flex items-center justify-center shadow">
+                2
+              </div>
+              <p className="text-xs font-extrabold uppercase text-orange-400">Complétez</p>
+              <p className="text-[11px] text-slate-200 mt-1">
+                Renseignez le formulaire en 30 secondes
+              </p>
+            </div>
+            <div className="bg-slate-900/75 backdrop-blur-sm border border-white/20 rounded-2xl p-4">
+              <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-emerald-600 text-white font-black flex items-center justify-center shadow">
+                3
+              </div>
+              <p className="text-xs font-extrabold uppercase text-emerald-400">Confirmez</p>
+              <p className="text-[11px] text-slate-200 mt-1">
+                Obtenez votre numéro et la fiche contacts CIPREL
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bandeau inférieur */}
+        <div className="bg-gradient-to-r from-orange-600 to-orange-500 py-4 px-8 text-center">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-white">
+            CIPREL • Compagnie Ivoirienne de Production d'Électricité • Zone Industrielle de Vridi
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
