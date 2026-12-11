@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createClient } from '@supabase/supabase-js';
 
 const supabase = createClient(
@@ -9,6 +9,22 @@ const supabase = createClient(
 );
 
 export default function SuppliersDayRegistration() {
+  const [totalInscrits, setTotalInscrits] = useState<number>(0);
+
+  const fetchCount = async () => {
+    try {
+      const { count } = await supabase
+        .from('visiteurs_suppliers_day')
+        .select('*', { count: 'exact', head: true });
+      if (typeof count === 'number') setTotalInscrits(count);
+    } catch {}
+  };
+
+  useEffect(() => {
+    fetchCount();
+    const timer = setInterval(fetchCount, 10000);
+    return () => clearInterval(timer);
+  }, []);
   const [formData, setFormData] = useState({
     nom: '',
     prenoms: '',
@@ -60,6 +76,7 @@ export default function SuppliersDayRegistration() {
     if (existing) {
       setLoading(false);
       setVisitor(existing);
+      fetchCount();
       return;
     }
 
@@ -85,6 +102,7 @@ export default function SuppliersDayRegistration() {
       setError(`Erreur lors de l'enregistrement : ${sbError.message}`);
     } else {
       setVisitor(data);
+      fetchCount();
     }
   };
 
@@ -128,6 +146,22 @@ export default function SuppliersDayRegistration() {
             "linear-gradient(rgba(15,23,42,0.72), rgba(15,23,42,0.85)), url('/bg-ciprel.jpg')",
         }}
       >
+      {/* Badge compteur en direct style SIREX */}
+      <div className="w-full max-w-4xl mx-auto flex justify-end mb-3">
+        <a
+          href="/admin"
+          className="inline-flex items-center gap-2.5 bg-white/95 hover:bg-white text-slate-800 px-3.5 py-1.5 rounded-full shadow-md border border-slate-200/80 transition"
+          title="Accéder au suivi des enregistrements"
+        >
+          <span className="text-orange-500 text-base">🛡️</span>
+          <span className="text-sm font-bold tracking-tight text-slate-800">
+            Participants
+          </span>
+          <span className="px-2.5 py-0.5 rounded-full bg-orange-600 text-white text-xs font-extrabold">
+            {totalInscrits}
+          </span>
+        </a>
+      </div>
         <HeroHeader />
 
         <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border-t-[6px] border-orange-500 mb-6">
@@ -177,6 +211,7 @@ export default function SuppliersDayRegistration() {
             <button
               onClick={() => {
                 setVisitor(null);
+      fetchCount();
                 setFormData({
                   nom: '',
                   prenoms: '',
@@ -206,6 +241,22 @@ export default function SuppliersDayRegistration() {
           "linear-gradient(rgba(15,23,42,0.68), rgba(15,23,42,0.82)), url('/bg-ciprel.jpg')",
       }}
     >
+      {/* Badge compteur en direct style SIREX */}
+      <div className="w-full max-w-4xl mx-auto flex justify-end mb-3">
+        <a
+          href="/admin"
+          className="inline-flex items-center gap-2.5 bg-white/95 hover:bg-white text-slate-800 px-3.5 py-1.5 rounded-full shadow-md border border-slate-200/80 transition"
+          title="Accéder au suivi des enregistrements"
+        >
+          <span className="text-orange-500 text-base">🛡️</span>
+          <span className="text-sm font-bold tracking-tight text-slate-800">
+            Participants
+          </span>
+          <span className="px-2.5 py-0.5 rounded-full bg-orange-600 text-white text-xs font-extrabold">
+            {totalInscrits}
+          </span>
+        </a>
+      </div>
       <HeroHeader />
 
       <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border-t-[6px] border-orange-500 mb-6">
